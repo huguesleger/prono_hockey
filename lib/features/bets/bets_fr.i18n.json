@@ -1,0 +1,41 @@
+{
+  "title": "Mes paris",
+  "subtitle": "Enregistrés sur ce téléphone",
+  "summary": {
+    "profit": "Bilan",
+    "roi": "ROI",
+    "hitRate": "Réussite",
+    "staked": "${amount} misés",
+    "pending": "${amount} en cours",
+    "none": "—"
+  },
+  "empty": "Aucun pari suivi. Ouvre un match et appuie sur « Suivre un pari ».",
+  "pending": "En cours",
+  "settled": "Terminés",
+  "status": {
+    "pending": "En cours",
+    "won": "Gagné",
+    "lost": "Perdu",
+    "refunded": "Remboursé"
+  },
+  "delete": "Supprimer",
+  "line": "${stake} à ${odds}",
+  "selection": {
+    "pick": "Prono ${code} · ${team}",
+    "draw": "Prono N · match nul",
+    "doubleChance": "Double chance ${code}",
+    "scorer": "Buteur · ${name}"
+  },
+  "sheet": {
+    "title": "Suivre un pari",
+    "choice": "Pari",
+    "odds": "Cote Winamax",
+    "stake": "Mise (€)",
+    "add": "Ajouter le pari",
+    "invalid": "Indique une cote et une mise valides.",
+    "overLimit": "Attention : ${amount} misés aujourd'hui avec ce pari, au-dessus de ta limite de ${limit}."
+  },
+  "track": "Suivre un pari",
+  "added": "Pari ajouté",
+  "autoSettled": "Réglé automatiquement d'après le résultat à 60 minutes"
+}

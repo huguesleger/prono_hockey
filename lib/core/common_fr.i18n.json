@@ -1,0 +1,19 @@
+{
+  "appName": "Prono Hockey",
+  "error": {
+    "generic": "Une erreur est survenue, réessaie.",
+    "network": "Pas de connexion internet."
+  },
+  "errorPage": {
+    "generic": {
+      "title": "Petit souci",
+      "message": "Les pronostics n'ont pas pu être lus. Réessaie dans un instant."
+    },
+    "network": {
+      "title": "Pas de connexion",
+      "message": "Vérifie ta connexion internet puis réessaie. Aucun pronostic n'est encore en cache sur ce téléphone."
+    },
+    "retry": "Réessayer",
+    "back": "Retour"
+  }
+}

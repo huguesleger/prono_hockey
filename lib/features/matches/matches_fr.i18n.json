@@ -1,0 +1,72 @@
+{
+  "title": "Pronostics",
+  "subtitle": "1N2 sur le temps réglementaire",
+  "tabs": {
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain"
+  },
+  "filter": {
+    "all": "Tout",
+    "nhl": "NHL",
+    "magnus": "Magnus"
+  },
+  "updatedAt": "Mis à jour à ${time}",
+  "offline": "Hors ligne · pronostics de ${time}",
+  "empty": "Aucun match prévu.",
+  "night": "Nuit de ${from} à ${to}",
+  "outcome": {
+    "home": "1",
+    "draw": "N",
+    "away": "2"
+  },
+  "pick": "Prono ${code}",
+  "doubleChance": "Double chance ${code}",
+  "doubleChanceSafe": "Double chance sûre ${code}",
+  "confidence": {
+    "high": "Confiance haute",
+    "medium": "Confiance moyenne",
+    "low": "Confiance faible"
+  },
+  "badge": {
+    "goalieUnconfirmed": "Gardien non confirmé",
+    "limitedData": "Données limitées",
+    "modelsDisagree": "Modèles en désaccord",
+    "closeGame": "Match serré"
+  },
+  "status": {
+    "live": "En cours",
+    "finished": "Terminé"
+  },
+  "result": {
+    "at60": "60 min : ${home}-${away}",
+    "finalScore": "Final ${home}-${away}",
+    "overtime": "a.p.",
+    "shootout": "t.a.b.",
+    "hit": "Prono juste",
+    "miss": "Prono raté"
+  },
+  "noPrediction": "Pronostic pas encore calculé",
+  "detail": {
+    "probabilities": "Probabilités à 60 min",
+    "scores": "Scores les plus probables",
+    "expectedGoals": "Buts attendus",
+    "goalies": "Gardiens",
+    "goalieConfirmed": "Confirmé",
+    "goalieProbable": "Probable",
+    "goalieUnknown": "Inconnu",
+    "factors": "Facteurs",
+    "rest": "${days} j de repos",
+    "backToBack": "2e match en 2 jours",
+    "neutralSite": "Terrain neutre",
+    "opinions": "Avis des deux modèles",
+    "poisson": "Poisson (buts)",
+    "elo": "Elo (résultats)",
+    "result": "Résultat",
+    "model": "Modèle ${version} · calculé le ${date}"
+  },
+  "scorers": {
+    "card": "Buteurs : ${names}",
+    "rule": "Prolongation comprise, hors tirs au but",
+    "title": "Buteurs probables"
+  }
+}

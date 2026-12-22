@@ -1,0 +1,29 @@
+{
+  "title": "Réglages",
+  "subtitle": "Enregistrés sur ce téléphone",
+  "mode": {
+    "title": "Mode",
+    "success": "Réussite",
+    "successHint": "Le pari le plus probable de chaque match.",
+    "value": "Valeur",
+    "valueHint": "Bientôt : il faut d'abord brancher les cotes."
+  },
+  "leagues": {
+    "title": "Ligues suivies",
+    "nhl": "NHL",
+    "magnus": "Ligue Magnus"
+  },
+  "confidence": {
+    "title": "Confiance minimale affichée",
+    "low": "Toutes",
+    "medium": "Moyenne",
+    "high": "Haute"
+  },
+  "bets": {
+    "title": "Suivi des paris",
+    "tracking": "Suivre mes paris",
+    "trackingHint": "Ajoute un onglet Paris et un bouton sur chaque match.",
+    "limit": "Mise max par jour (€)",
+    "limitHint": "Vide : pas de limite"
+  }
+}

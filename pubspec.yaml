@@ -1,0 +1,38 @@
+name: prono_hockey
+description: "Prono Hockey : pronostics 1N2 sur le temps réglementaire, NHL et Ligue Magnus."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  equatable: ^3.0.0
+  fpdart: ^1.2.0
+  http: ^1.7.0
+  intl: ^0.20.2
+  timezone: ^0.11.2
+  slang: ^4.19.3
+  slang_flutter: ^4.19.0
+  google_fonts: ^8.2.1
+  flutter_svg: ^2.3.4
+  cached_network_image: ^3.4.1
+  toastification: ^3.2.2
+  shared_preferences: ^2.5.6
+  lucide_icons_flutter: ^4.0.5
+  skeletonizer: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  bloc_test: ^10.0.1
+  mocktail: ^1.0.5
+
+flutter:
+  uses-material-design: true

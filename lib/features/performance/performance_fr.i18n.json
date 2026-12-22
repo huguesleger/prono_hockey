@@ -1,0 +1,44 @@
+{
+  "title": "Performance",
+  "subtitle": "Pronostics jugés sur le score à 60 minutes",
+  "rates": {
+    "title": "Taux de réussite",
+    "period": "Période",
+    "pick": "1N2",
+    "doubleChance": "Double chance",
+    "last7": "7 jours",
+    "last30": "30 jours",
+    "season": "Saison",
+    "matches": "${count} matchs",
+    "none": "—"
+  },
+  "confidence": {
+    "title": "Par niveau de confiance",
+    "high": "Haute",
+    "medium": "Moyenne",
+    "low": "Faible"
+  },
+  "scorers": {
+    "title": "Buteurs à 40 % et plus",
+    "rate": "${rate} de réussite sur ${count} joueurs",
+    "empty": "Pas encore de buteur jugé."
+  },
+  "calibration": {
+    "title": "Calibration",
+    "legend": "En bleu la probabilité annoncée, en vert la fréquence réalisée",
+    "bin": "${low}–${high} %",
+    "count": "${count} issues"
+  },
+  "drift": {
+    "alert": "Dérive : ${observed} de réussite sur les ${count} derniers matchs pour ${announced} annoncés. Prudence sur les mises.",
+    "ok": "Calibration stable : ${observed} de réussite sur les ${count} derniers matchs pour ${announced} annoncés.",
+    "waiting": "Alerte de dérive active à partir de 100 matchs jugés (${count} pour l'instant)."
+  },
+  "history": {
+    "title": "Historique 30 jours",
+    "replayed": "rejoué",
+    "pick": "Prono ${code} ${probability}",
+    "empty": "Aucun match jugé sur 30 jours."
+  },
+  "replayNote": "Dont ${count} matchs rejoués par le backtest : prédits sans connaître la suite, mais avec le vrai gardien titulaire."
+}

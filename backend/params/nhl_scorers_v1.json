@@ -1,0 +1,19 @@
+{
+  "params": {
+    "half_life_days": 365.0,
+    "prior_minutes": 100.0,
+    "goal_weight": 0.5,
+    "team_exponent": 1.0,
+    "scale": 0.9966330395406153,
+    "toi_games": 10,
+    "include_overtime": true
+  },
+  "reglage": {
+    "saisons": [
+      20222023,
+      20232024,
+      20242025
+    ],
+    "log_loss": 0.39055705727692475
+  }
+}

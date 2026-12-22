@@ -1,0 +1,76 @@
+name: Pronostics quotidiens
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+    - cron: "0 8 * * *"
+    - cron: "0 16 * * *"
+    - cron: "0 17 * * *"
+    - cron: "30 21 * * *"
+    - cron: "30 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+env:
+  STORE_TAG: store
+
+jobs:
+  pronostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Dépendances
+        run: uv sync --frozen
+
+      - name: Récupérer la base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data
+          gh release download "$STORE_TAG" --pattern history.sqlite.gz --dir data --clobber || echo "pas encore de base"
+          if [ -f data/history.sqlite.gz ]; then gunzip -f data/history.sqlite.gz; fi
+
+      - name: Premier chargement de l'historique
+        if: hashFiles('backend/data/history.sqlite') == ''
+        run: |
+          uv run python -m prono.jobs.load_history
+          uv run python -m prono.jobs.load_magnus
+          uv run python -m prono.backtest.report --league NHL --version v1
+          uv run python -m prono.backtest.report --league MAGNUS --version v1
+
+      - name: Résultats et pronostics
+        run: uv run python -m prono.jobs.daily
+
+      - name: Sauvegarder la base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sqlite3 data/history.sqlite "PRAGMA wal_checkpoint(TRUNCATE);"
+          gzip -kf data/history.sqlite
+          gh release view "$STORE_TAG" >/dev/null 2>&1 || gh release create "$STORE_TAG" --title "Base du job" --notes "Base SQLite du job, mise à jour à chaque passage."
+          gh release upload "$STORE_TAG" data/history.sqlite.gz --clobber
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: backend/data/public
+
+      - uses: actions/deploy-pages@v4
