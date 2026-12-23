@@ -20,6 +20,7 @@ HockeyMatch sampleMatch({
   MatchStatus status = const Upcoming(),
   List<Scorer> scorers = const [],
   Option<MatchResult> result = const None(),
+  bool doubleChanceSafe = false,
 }) {
   final base = MatchesBones.feed(start).matches.first;
   final prediction = base.prediction.toNullable()!;
@@ -38,7 +39,7 @@ HockeyMatch sampleMatch({
         probabilities: prediction.probabilities,
         pick: prediction.pick,
         doubleChance: prediction.doubleChance,
-        doubleChanceSafe: prediction.doubleChanceSafe,
+        doubleChanceSafe: doubleChanceSafe,
         confidence: confidence,
         closeGame: prediction.closeGame,
         modelsDisagree: prediction.modelsDisagree,

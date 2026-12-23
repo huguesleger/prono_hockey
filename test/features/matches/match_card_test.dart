@@ -6,6 +6,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:prono_hockey/features/matches/domain/entity/league.dart';
 import 'package:prono_hockey/features/matches/domain/entity/scorer.dart';
 import 'package:prono_hockey/features/matches/presentation/widgets/match_card.dart';
+import 'package:prono_hockey/features/matches/presentation/widgets/match_card_pick.dart';
 
 import 'fixtures.dart';
 
@@ -64,5 +65,26 @@ void main() {
 
     expect(find.text(t.matches.badge.limitedData), findsOneWidget);
     expect(find.text(t.matches.badge.goalieUnconfirmed), findsNothing);
+  });
+
+  testWidgets('la ligne du prono tient sur un écran étroit avec la double chance sûre', (tester) async {
+    await pump(
+      tester,
+      Center(
+        child: SizedBox(
+          width: 330,
+          child: MatchCardPick(
+            prediction: sampleMatch(
+              id: 4,
+              start: DateTime.utc(2026, 12, 21, 19),
+              doubleChanceSafe: true,
+            ).prediction.toNullable()!,
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text(t.matches.doubleChanceSafe(code: '1N')), findsOneWidget);
   });
 }

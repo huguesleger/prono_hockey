@@ -24,15 +24,18 @@ class MatchCardPick extends StatelessWidget {
         Formatters.percent(prediction.probabilities.of(prediction.pick)),
         style: AppTypo.number.copyWith(color: prediction.pick.color),
       ),
-      const Spacer(),
       ...prediction.doubleChance.match(
         () => const <Widget>[],
         (chance) => [
-          Text(
-            prediction.doubleChanceSafe
-                ? t.matches.doubleChanceSafe(code: chance.code)
-                : t.matches.doubleChance(code: chance.code),
-            style: AppTypo.body.copyWith(color: AppColors.text),
+          const SizedBox(width: AppSpacing.m),
+          Expanded(
+            child: Text(
+              prediction.doubleChanceSafe
+                  ? t.matches.doubleChanceSafe(code: chance.code)
+                  : t.matches.doubleChance(code: chance.code),
+              textAlign: TextAlign.end,
+              style: AppTypo.body.copyWith(color: AppColors.text),
+            ),
           ),
           const SizedBox(width: AppSpacing.s),
           Text(Formatters.percent(prediction.probabilities.ofDouble(chance)), style: AppTypo.number),
