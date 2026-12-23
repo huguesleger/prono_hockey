@@ -1,6 +1,6 @@
 # Prono Hockey
 
-Application Flutter qui affiche chaque jour les pronostics 1 / N / 2 sur le temps réglementaire (60 min) et les buteurs probables des matchs NHL et Ligue Magnus. Android et iOS, usage perso uniquement (pas de publication sur les stores), identifiant `fr.hugues.prono_hockey`. Gestion d'état avec `flutter_bloc` (Cubit), programmation fonctionnelle avec `fpdart`. Tous les calculs sont faits par un job Python (`backend/`) qui publie des fichiers JSON statiques ; l'app ne fait que les lire. Pas de Supabase, pas de Firebase, pas de notifications.
+Application Flutter qui affiche chaque jour les pronostics 1 / N / 2 sur le temps réglementaire (60 min) et les buteurs probables des matchs NHL, Ligue Magnus et DEL (Allemagne). Android et iOS, usage perso uniquement (pas de publication sur les stores), identifiant `fr.hugues.prono_hockey`. Gestion d'état avec `flutter_bloc` (Cubit), programmation fonctionnelle avec `fpdart`. Tous les calculs sont faits par un job Python (`backend/`) qui publie des fichiers JSON statiques ; l'app ne fait que les lire. Pas de Supabase, pas de Firebase, pas de notifications.
 
 ## Références
 
@@ -23,9 +23,10 @@ Application Flutter qui affiche chaque jour les pronostics 1 / N / 2 sur le temp
   - tests : `uv run pytest` ; lint et format : `uv run ruff check src tests` puis `uv run ruff format src tests` ;
   - historique NHL : `uv run python -m prono.jobs.load_history` (5 saisons + saison en cours, reprend là où il s'est arrêté) ;
   - historique Magnus : `uv run python -m prono.jobs.load_magnus` (idem) ;
+  - historique DEL : `uv run python -m prono.jobs.load_del` (idem) ;
   - contrôle du score à 60 min : `uv run python -m prono.jobs.check_regulation` (écrit `docs/checks/regulation_score_50.md`) ;
-  - réglage des paramètres : `uv run python -m prono.backtest.tune --league NHL|MAGNUS --version vN` (écrit `backend/params/<ligue>_vN.json`) ;
-  - backtest et rapport : `uv run python -m prono.backtest.report --league NHL|MAGNUS --version vN` (écrit `docs/backtests/vN.md` ou `magnus_vN.md`, et enregistre les pronostics rejoués de la saison en cours dans `replay_predictions` pour l'écran Performance) ;
+  - réglage des paramètres : `uv run python -m prono.backtest.tune --league NHL|MAGNUS|DEL --version vN` (écrit `backend/params/<ligue>_vN.json`) ;
+  - backtest et rapport : `uv run python -m prono.backtest.report --league NHL|MAGNUS|DEL --version vN` (écrit `docs/backtests/vN.md` ou `magnus_vN.md`, et enregistre les pronostics rejoués de la saison en cours dans `replay_predictions` pour l'écran Performance) ;
   - buteurs (réglage + rapport) : `uv run python -m prono.backtest.scorers --version vN` (`--skip-tune` pour garder les paramètres ; écrit `backend/params/nhl_scorers_vN.json` et `docs/backtests/scorers_vN.md`) ;
   - job quotidien : `uv run python -m prono.jobs.daily` (`--skip-refresh` pour ne pas retélécharger les résultats), écrit `backend/data/public/upcoming.json` et `performance.json`.
 - App en local : servir les JSON avec `python3 -m http.server 8000 --bind 127.0.0.1` depuis `backend/data/public`, l'app lit `http://localhost:8000` par défaut (`DATA_BASE_URL` sinon).
@@ -115,6 +116,8 @@ someRepo
 - Le format des JSON publiés est un contrat versionné (`schema_version`) : tout changement de format met à jour en même temps le modèle pydantic, un test backend et le DTO Dart.
 - Règles Winamax à respecter : le 1N2 hockey se joue sur le temps réglementaire ; vérifier si le pari buteur inclut la prolongation (et exclut les tirs au but) avant de calculer les buteurs.
 - Ligue Magnus : tout vient de liguemagnus.com (service JSON `admin-ajax.php` pour le calendrier, JSON embarqué dans la page `/rencontre/{id}/` pour les buts, tirs et gardiens). Pas d'API-Hockey ni de clé. Le lecteur reste isolé dans `ingest/magnus_client.py` et `ingest/magnus_parse.py` : s'il casse, seule la Magnus est dégradée. Débit limité à une page par seconde, matchs terminés mis en cache.
+- DEL (Allemagne) : tout vient du stockage JSON public qui alimente le site officiel (`s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz` : calendrier, buts avec situation et cage vide, gardiens, composition). Les mentions légales de penny-del.org autorisent l'usage privé et non commercial. Lecteur isolé dans `ingest/del_client.py` et `ingest/del_parse.py`, matchs terminés mis en cache. Pas de tirs un par un : comme la Magnus, forces sur les buts et gardien jugé sur ses arrêts.
+- National League suisse et KHL : pas de source utilisable (API suisse fermée sans clé de la fédération, site KHL qui refuse tout accès automatique). Ne pas contourner.
 - Identifiant d'équipe Magnus : `structure.id` du club (stable d'une saison à l'autre), jamais l'`equipe.id` qui change chaque saison.
 - Pas de xG en Magnus (pas de coordonnées de tirs) : forces sur les buts seuls, gardien jugé sur les arrêts au-dessus de la moyenne de la ligue.
 - Ne pas utiliser l'API EliteProspects, ni ESPN (leurs conditions interdisent respectivement l'usage pour les paris et la lecture par script).

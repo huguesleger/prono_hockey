@@ -70,7 +70,10 @@ void main() {
   });
 
   testWidgets('les réglages masquent les ligues non suivies et la confiance trop basse', (tester) async {
-    await pumpScreen(tester, settings: AppSettings.defaults.copyWith(magnus: false, minConfidence: const High()));
+    await pumpScreen(
+      tester,
+      settings: AppSettings.defaults.copyWith(magnus: false, del: false, minConfidence: const High()),
+    );
     expect(find.byType(FilterPill), findsNothing);
     expect(find.text(t.matches.confidence.medium), findsNothing);
 

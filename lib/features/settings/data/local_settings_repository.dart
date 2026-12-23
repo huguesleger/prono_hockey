@@ -44,6 +44,7 @@ class LocalSettingsRepository implements SettingsRepository {
   static Json _encode(AppSettings s) => {
     'nhl': s.nhl,
     'magnus': s.magnus,
+    'del': s.del,
     'min_confidence': _confidenceCode(s.minConfidence),
     'daily_stake_limit': s.dailyStakeLimit.toNullable(),
     'bet_tracking': s.betTracking,
@@ -52,6 +53,7 @@ class LocalSettingsRepository implements SettingsRepository {
   static AppSettings _decode(Json json) => AppSettings(
     nhl: json['nhl'] as bool,
     magnus: json['magnus'] as bool,
+    del: json['del'] as bool? ?? AppSettings.defaults.del,
     minConfidence: confidenceOf(json['min_confidence'] as String),
     dailyStakeLimit: Option.fromNullable((json['daily_stake_limit'] as num?)?.toDouble()),
     betTracking: json['bet_tracking'] as bool,

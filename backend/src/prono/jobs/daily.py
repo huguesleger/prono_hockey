@@ -8,7 +8,9 @@ import pandas as pd
 
 from prono.backtest.scorers import load_scorer_params
 from prono.backtest.walk_forward import LEAGUES, LeagueConfig
-from prono.config import DATA_DIR, HISTORY_DB, MAGNUS, NHL, RAW_CACHE_DIR
+from prono.config import DATA_DIR, DEL, HISTORY_DB, MAGNUS, NHL, RAW_CACHE_DIR
+from prono.ingest.del_client import DelClient
+from prono.ingest.del_ingest import ingest_del
 from prono.ingest.dfo_client import DfoClient, DfoError
 from prono.ingest.dfo_ingest import refresh_announcements
 from prono.ingest.dfo_parse import DfoFormatError
@@ -46,10 +48,12 @@ def season_start(season: int) -> datetime:
 def refresh_data(store: SqliteHistoryStore, now: datetime) -> None:
     nhl = NhlClient(RawCache(RAW_CACHE_DIR / "nhl"))
     magnus = MagnusClient(RawCache(RAW_CACHE_DIR / "magnus"))
+    german = DelClient(RawCache(RAW_CACHE_DIR))
     try:
         for name, report in (
             (NHL, ingest_recent(nhl, store, now.date())),
             (MAGNUS, ingest_magnus(magnus, store, [current_season(now.date())])),
+            (DEL, ingest_del(german, store, [current_season(now.date())])),
         ):
             log.info("%s : %s matchs au calendrier, %s nouveaux résultats", name, report.scheduled, report.stored)
             for anomaly in report.anomalies:
@@ -57,6 +61,7 @@ def refresh_data(store: SqliteHistoryStore, now: datetime) -> None:
     finally:
         nhl.close()
         magnus.close()
+        german.close()
     refresh_nhl_announcements(store, now)
 
 

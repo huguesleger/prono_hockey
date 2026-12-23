@@ -50,6 +50,7 @@ class BetCodec {
     'league': switch (bet.league) {
       Nhl() => 'NHL',
       Magnus() => 'MAGNUS',
+      Del() => 'DEL',
     },
     'match_label': bet.matchLabel,
     'start': bet.start.toUtc().toIso8601String(),

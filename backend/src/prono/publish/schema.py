@@ -11,7 +11,7 @@ HISTORY_DAYS = 30
 SCORERS_PER_GAME = 5
 SCORER_SELECTION = 0.4
 
-League = Literal["NHL", "MAGNUS"]
+League = Literal["NHL", "MAGNUS", "DEL"]
 Pick = Literal["1", "2"]
 DoubleChance = Literal["1N", "N2"]
 Confidence = Literal["HIGH", "MEDIUM", "LOW"]

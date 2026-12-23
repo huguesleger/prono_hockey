@@ -3,12 +3,13 @@ import 'package:prono_hockey/features/matches/domain/entity/league.dart';
 sealed class LeagueFilter {
   const LeagueFilter();
 
-  static const values = [AllLeagues(), OnlyNhl(), OnlyMagnus()];
+  static const values = [AllLeagues(), OnlyNhl(), OnlyMagnus(), OnlyDel()];
 
   bool accepts(League league) => switch (this) {
     AllLeagues() => true,
     OnlyNhl() => league is Nhl,
     OnlyMagnus() => league is Magnus,
+    OnlyDel() => league is Del,
   };
 }
 
@@ -40,4 +41,14 @@ class OnlyMagnus extends LeagueFilter {
 
   @override
   int get hashCode => 3;
+}
+
+class OnlyDel extends LeagueFilter {
+  const OnlyDel();
+
+  @override
+  bool operator ==(Object other) => other is OnlyDel;
+
+  @override
+  int get hashCode => 4;
 }

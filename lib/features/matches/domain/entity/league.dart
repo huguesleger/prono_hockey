@@ -12,6 +12,16 @@ class Nhl extends League {
   int get hashCode => 1;
 }
 
+class Del extends League {
+  const Del();
+
+  @override
+  bool operator ==(Object other) => other is Del;
+
+  @override
+  int get hashCode => 3;
+}
+
 class Magnus extends League {
   const Magnus();
 

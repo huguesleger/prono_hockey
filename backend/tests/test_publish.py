@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from prono.models.frame import probable_starters
+from prono.predict.service import is_limited
 from prono.publish.builder import game_card, scorer_rate, team_ref
 from prono.publish.performance import calibration, drift, live_entries, performance, replay_entries
 from prono.publish.schema import (
@@ -251,3 +252,13 @@ def test_a_prediction_stored_before_scores_by_outcome_still_loads() -> None:
     old = _prediction().model_dump(mode="json")
     old.pop("scores_by_outcome")
     assert Prediction.model_validate(old).scores_by_outcome is None
+
+
+def test_a_del_card_is_published_with_limited_data() -> None:
+    card = game_card(
+        "DEL", _game(1, NOW + timedelta(hours=8), None, None), TEAMS, _prediction(), NOW, is_limited("DEL")
+    )
+    payload = json.loads(UpcomingFile(generated_at=NOW, games=[card]).model_dump_json())
+    assert payload["games"][0]["league"] == "DEL"
+    assert payload["games"][0]["limited_data"] is True
+    assert UpcomingFile.model_validate(payload).games[0] == card

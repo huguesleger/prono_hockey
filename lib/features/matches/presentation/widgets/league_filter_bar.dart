@@ -14,6 +14,7 @@ class LeagueFilterBar extends StatelessWidget {
     AllLeagues() => t.matches.filter.all,
     OnlyNhl() => t.matches.filter.nhl,
     OnlyMagnus() => t.matches.filter.magnus,
+    OnlyDel() => t.matches.filter.del,
   };
 
   @override

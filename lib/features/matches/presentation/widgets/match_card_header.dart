@@ -18,6 +18,7 @@ class MatchCardHeader extends StatelessWidget {
   String get _league => switch (match.league) {
     Nhl() => t.matches.filter.nhl,
     Magnus() => t.matches.filter.magnus,
+    Del() => t.matches.filter.del,
   };
 
   String get _night {

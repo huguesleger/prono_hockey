@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from prono.backtest.walk_forward import LeagueConfig, ModelParams
-from prono.config import MAGNUS
+from prono.config import DEL, MAGNUS
 from prono.decision.rules import decide
 from prono.models.elo import elo_pregame, fit_ordered_logit
 from prono.models.frame import build_frame, game_day
@@ -179,4 +179,4 @@ def stored(game_id: int, start: pd.Timestamp, prediction: Prediction) -> StoredP
 
 
 def is_limited(league: str) -> bool:
-    return league == MAGNUS
+    return league in {MAGNUS, DEL}

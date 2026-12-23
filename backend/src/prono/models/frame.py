@@ -102,6 +102,17 @@ def _goalie_games_without_xg(shots: pd.DataFrame, train_ids: set[int]) -> pd.Dat
     return per_game.assign(xga=per_game["shots"] * goal_rate)
 
 
+def _goalie_games_from_stats(goalies: pd.DataFrame, train_ids: set[int]) -> pd.DataFrame:
+    faced = goalies[goalies["shots_against"] > 0]
+    train = faced[faced["game_id"].isin(train_ids)]
+    reference = train if len(train) else faced
+    goal_rate = float(reference["goals_against"].sum() / max(reference["shots_against"].sum(), 1))
+    per_game = faced.rename(columns={"goals_against": "ga", "shots_against": "shots"})[
+        ["game_id", "player_id", "ga", "shots"]
+    ].astype({"ga": float, "shots": float})
+    return per_game.assign(xga=per_game["shots"] * goal_rate)
+
+
 UPCOMING_STATES = {"FUT", "PRE", "LIVE", "CRIT"}
 RECENT_STARTS = 5
 
@@ -177,7 +188,9 @@ def build_frame(
     else:
         final["home_xg"] = final["home_goals_nen"].astype(float)
         final["away_xg"] = final["away_goals_nen"].astype(float)
-        per_goalie = _goalie_games_without_xg(shots, train_ids)
+        per_goalie = (
+            _goalie_games_without_xg(shots, train_ids) if len(shots) else _goalie_games_from_stats(goalies, train_ids)
+        )
     final = final.join(_rest(final), on="id")
     final["outcome"] = outcome(final["home_goals_60"], final["away_goals_60"]).where(final["is_upcoming"] == 0)
     final = probable_starters(announce_starters(final, announced or {})) if include_upcoming else final

@@ -424,6 +424,9 @@ class Translations$matches$filter$fr {
 
 	/// fr: 'Magnus'
 	String get magnus => 'Magnus';
+
+	/// fr: 'DEL'
+	String get del => 'DEL';
 }
 
 // Path: matches.outcome
@@ -784,6 +787,9 @@ class Translations$settings$leagues$fr {
 
 	/// fr: 'Ligue Magnus'
 	String get magnus => 'Ligue Magnus';
+
+	/// fr: 'DEL (Allemagne)'
+	String get del => 'DEL (Allemagne)';
 }
 
 // Path: settings.confidence
@@ -921,6 +927,7 @@ extension on Translations {
 			'matches.filter.all' => 'Tout',
 			'matches.filter.nhl' => 'NHL',
 			'matches.filter.magnus' => 'Magnus',
+			'matches.filter.del' => 'DEL',
 			'matches.updatedAt' => ({required Object time}) => 'Mis à jour à ${time}',
 			'matches.offline' => ({required Object time}) => 'Hors ligne · pronostics de ${time}',
 			'matches.empty' => 'Aucun match prévu.',
@@ -1016,6 +1023,7 @@ extension on Translations {
 			'settings.leagues.title' => 'Ligues suivies',
 			'settings.leagues.nhl' => 'NHL',
 			'settings.leagues.magnus' => 'Ligue Magnus',
+			'settings.leagues.del' => 'DEL (Allemagne)',
 			'settings.confidence.title' => 'Confiance minimale affichée',
 			'settings.confidence.low' => 'Toutes',
 			'settings.confidence.medium' => 'Moyenne',

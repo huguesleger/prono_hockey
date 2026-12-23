@@ -24,6 +24,8 @@ class PerformanceHeader extends StatelessWidget {
           FilterPill(label: t.matches.filter.nhl, selected: league is Nhl, onTap: () => onLeague(const Nhl())),
           const SizedBox(width: AppSpacing.s),
           FilterPill(label: t.matches.filter.magnus, selected: league is Magnus, onTap: () => onLeague(const Magnus())),
+          const SizedBox(width: AppSpacing.s),
+          FilterPill(label: t.matches.filter.del, selected: league is Del, onTap: () => onLeague(const Del())),
         ],
       ),
     ],

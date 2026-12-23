@@ -62,7 +62,11 @@ Confidence confidenceOf(String code) => switch (code) {
 
 DoubleChance doubleChanceOf(String code) => code == '1N' ? const HomeOrDraw() : const DrawOrAway();
 
-League leagueOf(String code) => code == 'MAGNUS' ? const Magnus() : const Nhl();
+League leagueOf(String code) => switch (code) {
+  'MAGNUS' => const Magnus(),
+  'DEL' => const Del(),
+  _ => const Nhl(),
+};
 
 Outcome outcomeOf(String code) => switch (code) {
   '1' => const Home(),

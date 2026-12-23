@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from prono.config import HISTORY_DB, MAGNUS, NHL
+from prono.config import DEL, HISTORY_DB, MAGNUS, NHL
 from prono.models.calibration import IDENTITY, fit_calibrator
 from prono.models.elo import EloParams, OrderedLogit, elo_pregame, fit_ordered_logit
 from prono.models.frame import build_frame
@@ -34,6 +34,7 @@ class LeagueConfig:
 LEAGUES = {
     NHL: LeagueConfig(code=NHL, label="NHL", use_xg=True),
     MAGNUS: LeagueConfig(code=MAGNUS, label="Ligue Magnus", use_xg=False),
+    DEL: LeagueConfig(code=DEL, label="DEL", use_xg=False),
 }
 OUTCOME_COLUMNS = ("p1", "pn", "p2")
 

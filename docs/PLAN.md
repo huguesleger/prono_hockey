@@ -86,6 +86,15 @@ Passage : les joueurs annoncés à 40 % marquent dans 37 à 43 % des cas sur la 
 
 Passage : le modèle Magnus bat le naïf en log loss ✅ (validation 0,9603 contre 1,0426). Calibration : dans la marge du hasard sur le réglage et la saison en cours, juste au-dessus en 2025-26 (7,7 pts pour un seuil de 7,6), à cause d'une saison à 20 % de nuls au lieu de 17 %. À surveiller.
 
+## Phase 6 — DEL (Allemagne)
+
+- [x] Source : stockage JSON public du site officiel, mentions légales penny-del.org (usage privé et non commercial). Suisse et KHL écartées (voir journal)
+- [x] Lecteur DEL isolé (`ingest/del_client.py`, `ingest/del_parse.py`) et testé (temps réglementaire, prolongation, tirs au but, cage vide, gardiens titulaires)
+- [x] Historique DEL chargé (5 saisons + saison en cours) : 2 327 matchs terminés depuis 2021-22, aucune anomalie de score
+- [x] Réglage et backtest DEL (`docs/backtests/del_v1.md`, `backend/params/del_v1.json`) : validation 0,9623 contre 1,0165 pour le naïf, 56,9 % de bons pronos, calibration dans la marge du hasard
+- [x] DEL dans le job quotidien et dans le JSON publié (7 matchs prédits le 23/12)
+- [x] DEL dans l'app : filtre, réglages (suivie par défaut), écran Performance, badge « données limitées »
+
 ## Phase 5 — Améliorations et mode valeur
 
 - [ ] Cotes bookmakers (API de cotes) et comparaison de nos probas aux cotes de clôture
@@ -120,3 +129,6 @@ Passage : le modèle Magnus bat le naïf en log loss ✅ (validation 0,9603 cont
 - 2026-12-23 : unités spéciales testées sur les saisons de réglage, puis écartées. Log loss Poisson NHL v1 1,02980 ; avec des variables supériorité/infériorité ajoutées, 1,03016 au mieux (coefficients négatifs : double comptage avec la force d'attaque, qui contient déjà ces buts) ; avec un modèle séparé égalité + supériorité, 1,02976 au mieux. Magnus (buts en supériorité lus dans la table des buts, les tirs n'ont pas la situation) : 0,90363 contre 0,90357 au mieux. Gains de l'ordre de 0,00005, dans le bruit : rien en production, code retiré.
 - 2026-12-23 : le passage programmé de 09:00 n'a jamais été lancé par GitHub (les tâches programmées à l'heure pile sont retardées ou abandonnées quand GitHub est chargé). Le job tourne maintenant toutes les heures à la 17e minute : un passage perdu ne coûte qu'une heure. Minutes gratuites (dépôt public), une trentaine de pages Daily Faceoff par passage.
 - 2026-12-23 : le détail du match affiche le score le plus probable par issue (victoire domicile, nul, victoire extérieur) au lieu du score exact le plus probable, qui était toujours un nul. Ce n'était pas une erreur de calcul : sur 6 181 matchs NHL, les nuls 3-3 (7,3 %) et 2-2 (6,9 %) sont les scores exacts les plus fréquents à 60 min, devant 3-2 (3,2 %), et le modèle les reproduit (6,4 % et 6,9 %). Champ `scores_by_outcome` ajouté au JSON (facultatif : absent des pronostics enregistrés avant ce changement).
+- 2026-12-23 : ajout de la DEL. KHL écartée : khl.ru refuse toute lecture par script (403, même sur robots.txt), pas d'API publique. National League suisse écartée : l'API de la fédération (data.sihf.ch) répond « Public access to this API is not allowed » depuis fin novembre 2026, il faut demander une clé à support@sihf.ch. La DEL lit le stockage JSON public qui alimente le site officiel ; mentions légales penny-del.org : usage privé et non commercial autorisé, reproduction et diffusion soumises à accord écrit. On publie des pronostics calculés et des résultats, pas les pages DEL.
+- 2026-12-23 : autres ligues vérifiées. Liiga (Finlande) : API du site accessible sans clé, mais ses conditions (liiga.fi, « Käyttöehdot », § 5) réservent les statistiques et exigent un accord écrit pour tout usage dans un service ouvert au public ; nos JSON sont publics, donc mise de côté (reprise possible avec leur accord). SHL (Suède) : pas d'API officielle, détail des matchs seulement depuis 2023-24, trop court pour régler et valider. Extraliga tchèque : hokej.cz refuse tout accès automatique (403), écartée comme la KHL.
+- 2026-12-23 : la DEL marque « shooting » aussi les tirs de pénalité accordés pendant le match ; seuls les buts de la séance de tirs au but sont exclus (51 matchs sur 2 327 étaient faux avant la correction).

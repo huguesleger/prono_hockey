@@ -1,0 +1,32 @@
+{
+  "version": "v1",
+  "poisson": {
+    "half_life_days": 540.0,
+    "season_carry": 0.6,
+    "ridge": 5.0,
+    "xg_weight": 0.0,
+    "rho": 0.14999999999999997,
+    "draw_inflation": 0.45,
+    "window_days": 900
+  },
+  "elo": {
+    "k": 3.0,
+    "home_advantage": 25.0,
+    "season_revert": 0.4,
+    "margin_weight": 1.0
+  },
+  "ensemble_weight": 0.55,
+  "calibrate": false,
+  "elo_window_days": 1100,
+  "naive_window_days": 730,
+  "reglage": {
+    "saisons": [
+      20222023,
+      20232024,
+      20242025
+    ],
+    "log_loss_poisson": 1.0226320467708079,
+    "log_loss_elo": 1.0229737413869044,
+    "log_loss_assemblage": 1.021043737550427
+  }
+}

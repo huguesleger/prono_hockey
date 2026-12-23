@@ -10,6 +10,8 @@ class LeaguesSection extends StatelessWidget {
   final AppSettings settings;
   final ValueChanged<AppSettings> onChanged;
 
+  bool _locked(bool followed) => followed && settings.followedCount == 1;
+
   @override
   Widget build(BuildContext context) {
     final leagues = t.settings.leagues;
@@ -20,12 +22,17 @@ class LeaguesSection extends StatelessWidget {
           SettingSwitch(
             label: leagues.nhl,
             value: settings.nhl,
-            onChanged: settings.nhl && !settings.magnus ? null : (value) => onChanged(settings.copyWith(nhl: value)),
+            onChanged: _locked(settings.nhl) ? null : (value) => onChanged(settings.copyWith(nhl: value)),
           ),
           SettingSwitch(
             label: leagues.magnus,
             value: settings.magnus,
-            onChanged: settings.magnus && !settings.nhl ? null : (value) => onChanged(settings.copyWith(magnus: value)),
+            onChanged: _locked(settings.magnus) ? null : (value) => onChanged(settings.copyWith(magnus: value)),
+          ),
+          SettingSwitch(
+            label: leagues.del,
+            value: settings.del,
+            onChanged: _locked(settings.del) ? null : (value) => onChanged(settings.copyWith(del: value)),
           ),
         ],
       ),

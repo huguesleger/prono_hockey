@@ -8,7 +8,8 @@
   "filter": {
     "all": "Tout",
     "nhl": "NHL",
-    "magnus": "Magnus"
+    "magnus": "Magnus",
+    "del": "DEL"
   },
   "updatedAt": "Mis à jour à ${time}",
   "offline": "Hors ligne · pronostics de ${time}",

@@ -11,7 +11,8 @@
   "leagues": {
     "title": "Ligues suivies",
     "nhl": "NHL",
-    "magnus": "Ligue Magnus"
+    "magnus": "Ligue Magnus",
+    "del": "DEL (Allemagne)"
   },
   "confidence": {
     "title": "Confiance minimale affichée",

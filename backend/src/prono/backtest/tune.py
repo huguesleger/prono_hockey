@@ -26,7 +26,7 @@ MAGNUS_POISSON_GRID = {
     "xg_weight": [0.0],
     "season_carry": [0.2, 0.4, 0.6, 0.8, 1.0],
 }
-POISSON_GRIDS = {"NHL": POISSON_GRID, "MAGNUS": MAGNUS_POISSON_GRID}
+POISSON_GRIDS = {"NHL": POISSON_GRID, "MAGNUS": MAGNUS_POISSON_GRID, "DEL": MAGNUS_POISSON_GRID}
 ELO_GRID = {
     "k": [3.0, 5.0, 8.0, 12.0],
     "home_advantage": [0.0, 8.0, 15.0, 25.0],

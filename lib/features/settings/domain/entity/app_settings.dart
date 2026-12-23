@@ -8,6 +8,7 @@ class AppSettings extends Equatable {
   const AppSettings({
     required this.nhl,
     required this.magnus,
+    required this.del,
     required this.minConfidence,
     required this.dailyStakeLimit,
     required this.betTracking,
@@ -16,6 +17,7 @@ class AppSettings extends Equatable {
   static const defaults = AppSettings(
     nhl: true,
     magnus: true,
+    del: true,
     minConfidence: Low(),
     dailyStakeLimit: None(),
     betTracking: true,
@@ -23,6 +25,7 @@ class AppSettings extends Equatable {
 
   final bool nhl;
   final bool magnus;
+  final bool del;
   final Confidence minConfidence;
   final Option<double> dailyStakeLimit;
   final bool betTracking;
@@ -30,9 +33,12 @@ class AppSettings extends Equatable {
   bool follows(League league) => switch (league) {
     Nhl() => nhl,
     Magnus() => magnus,
+    Del() => del,
   };
 
-  bool get followsBoth => nhl && magnus;
+  int get followedCount => [nhl, magnus, del].where((followed) => followed).length;
+
+  bool get followsSeveral => followedCount > 1;
 
   bool shows(HockeyMatch match) =>
       follows(match.league) && match.prediction.match(() => true, (p) => p.confidence.rank >= minConfidence.rank);
@@ -40,17 +46,19 @@ class AppSettings extends Equatable {
   AppSettings copyWith({
     bool? nhl,
     bool? magnus,
+    bool? del,
     Confidence? minConfidence,
     Option<double>? dailyStakeLimit,
     bool? betTracking,
   }) => AppSettings(
     nhl: nhl ?? this.nhl,
     magnus: magnus ?? this.magnus,
+    del: del ?? this.del,
     minConfidence: minConfidence ?? this.minConfidence,
     dailyStakeLimit: dailyStakeLimit ?? this.dailyStakeLimit,
     betTracking: betTracking ?? this.betTracking,
   );
 
   @override
-  List<Object?> get props => [nhl, magnus, minConfidence, dailyStakeLimit, betTracking];
+  List<Object?> get props => [nhl, magnus, del, minConfidence, dailyStakeLimit, betTracking];
 }
