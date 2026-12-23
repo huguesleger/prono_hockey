@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "prono_hockey (données en ligne)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "args": ["--dart-define=DATA_BASE_URL=https://huguesleger.github.io/prono_hockey"]
+        },
+        {
+            "name": "prono_hockey (données locales)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart"
+        }
+    ]
+}
