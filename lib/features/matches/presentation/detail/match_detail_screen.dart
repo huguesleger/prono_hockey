@@ -37,7 +37,7 @@ class MatchDetailScreen extends StatelessWidget {
           (prediction) => [
             ProbabilitiesSection(match: match, prediction: prediction),
             const SizedBox(height: AppSpacing.sm),
-            ScoresSection(prediction: prediction),
+            ScoresSection(match: match, prediction: prediction),
             const SizedBox(height: AppSpacing.sm),
             if (match.scorers.isNotEmpty) ...[ScorersSection(match: match), const SizedBox(height: AppSpacing.sm)],
             GoaliesSection(match: match, prediction: prediction),

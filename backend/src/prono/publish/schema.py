@@ -86,6 +86,12 @@ class Scorer(BaseModel):
     scored: bool | None
 
 
+class ScoresByOutcome(BaseModel):
+    home: Score
+    draw: Score
+    away: Score
+
+
 class Prediction(BaseModel):
     probabilities: Probabilities
     pick: Pick
@@ -97,6 +103,7 @@ class Prediction(BaseModel):
     expected_goals: ExpectedGoals
     most_likely_score: Score
     top_scores: list[Score]
+    scores_by_outcome: ScoresByOutcome | None = None
     opinions: Opinions
     goalies: Goalies
     factors: Factors

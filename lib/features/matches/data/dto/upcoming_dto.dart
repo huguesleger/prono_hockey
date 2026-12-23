@@ -57,6 +57,17 @@ class FactorsDto {
   final bool neutralSite;
 }
 
+class ScoresByOutcomeDto {
+  ScoresByOutcomeDto.fromJson(Json json)
+    : home = ScoreDto.fromJson(json['home'] as Json),
+      draw = ScoreDto.fromJson(json['draw'] as Json),
+      away = ScoreDto.fromJson(json['away'] as Json);
+
+  final ScoreDto home;
+  final ScoreDto draw;
+  final ScoreDto away;
+}
+
 class PredictionDto {
   PredictionDto.fromJson(Json json)
     : probabilities = ProbabilitiesDto.fromJson(json['probabilities'] as Json),
@@ -68,7 +79,10 @@ class PredictionDto {
       modelsDisagree = json['models_disagree'] as bool,
       expectedHome = ((json['expected_goals'] as Json)['home'] as num).toDouble(),
       expectedAway = ((json['expected_goals'] as Json)['away'] as num).toDouble(),
-      topScores = (json['top_scores'] as List).map((s) => ScoreDto.fromJson(s as Json)).toList(),
+      scoresByOutcome = switch (json['scores_by_outcome']) {
+        final Json scores => ScoresByOutcomeDto.fromJson(scores),
+        _ => null,
+      },
       poisson = ProbabilitiesDto.fromJson((json['opinions'] as Json)['poisson'] as Json),
       elo = ProbabilitiesDto.fromJson((json['opinions'] as Json)['elo'] as Json),
       homeGoalie = GoalieDto.fromJson((json['goalies'] as Json)['home'] as Json),
@@ -86,7 +100,7 @@ class PredictionDto {
   final bool modelsDisagree;
   final double expectedHome;
   final double expectedAway;
-  final List<ScoreDto> topScores;
+  final ScoresByOutcomeDto? scoresByOutcome;
   final ProbabilitiesDto poisson;
   final ProbabilitiesDto elo;
   final GoalieDto homeGoalie;

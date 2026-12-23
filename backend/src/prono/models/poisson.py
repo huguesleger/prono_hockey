@@ -171,6 +171,13 @@ def outcome_probabilities(
     return np.array([one(h, a) for h, a in zip(lam_home, lam_away, strict=True)])
 
 
+def best_score_by_outcome(matrix: np.ndarray) -> list[tuple[int, int, float]]:
+    rows, cols = np.indices(matrix.shape)
+    masks = (rows > cols, rows == cols, rows < cols)
+    best = [np.unravel_index(np.argmax(np.where(mask, matrix, -1.0)), matrix.shape) for mask in masks]
+    return [(int(h), int(a), float(matrix[h, a])) for h, a in best]
+
+
 def most_likely_score(
     lam_home: float, lam_away: float, rho: float, draw_inflation: float = 0.0
 ) -> tuple[int, int, float]:

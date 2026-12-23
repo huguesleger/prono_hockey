@@ -536,8 +536,17 @@ class Translations$matches$detail$fr {
 	/// fr: 'Probabilités à 60 min'
 	String get probabilities => 'Probabilités à 60 min';
 
-	/// fr: 'Scores les plus probables'
-	String get scores => 'Scores les plus probables';
+	/// fr: 'Score le plus probable par issue'
+	String get scores => 'Score le plus probable par issue';
+
+	/// fr: 'Pourcentage : chance que le match finisse sur ce score exact à 60 min.'
+	String get scoresHint => 'Pourcentage : chance que le match finisse sur ce score exact à 60 min.';
+
+	/// fr: 'Victoire ${team}'
+	String scoreWin({required Object team}) => 'Victoire ${team}';
+
+	/// fr: 'Nul'
+	String get scoreDraw => 'Nul';
 
 	/// fr: 'Buts attendus'
 	String get expectedGoals => 'Buts attendus';
@@ -939,7 +948,10 @@ extension on Translations {
 			'matches.result.miss' => 'Prono raté',
 			'matches.noPrediction' => 'Pronostic pas encore calculé',
 			'matches.detail.probabilities' => 'Probabilités à 60 min',
-			'matches.detail.scores' => 'Scores les plus probables',
+			'matches.detail.scores' => 'Score le plus probable par issue',
+			'matches.detail.scoresHint' => 'Pourcentage : chance que le match finisse sur ce score exact à 60 min.',
+			'matches.detail.scoreWin' => ({required Object team}) => 'Victoire ${team}',
+			'matches.detail.scoreDraw' => 'Nul',
 			'matches.detail.expectedGoals' => 'Buts attendus',
 			'matches.detail.goalies' => 'Gardiens',
 			'matches.detail.goalieConfirmed' => 'Confirmé',

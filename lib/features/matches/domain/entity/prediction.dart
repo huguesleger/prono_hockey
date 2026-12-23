@@ -15,6 +15,23 @@ class ScoreLine extends Equatable {
   List<Object?> get props => [home, away, probability];
 }
 
+class OutcomeScores extends Equatable {
+  const OutcomeScores({required this.home, required this.draw, required this.away});
+
+  final ScoreLine home;
+  final ScoreLine draw;
+  final ScoreLine away;
+
+  ScoreLine of(Outcome outcome) => switch (outcome) {
+    Home() => home,
+    Draw() => draw,
+    Away() => away,
+  };
+
+  @override
+  List<Object?> get props => [home, draw, away];
+}
+
 class Goalie extends Equatable {
   const Goalie({required this.name, required this.confirmed});
 
@@ -46,7 +63,7 @@ class Prediction extends Equatable {
     required this.modelsDisagree,
     required this.expectedHome,
     required this.expectedAway,
-    required this.topScores,
+    required this.outcomeScores,
     required this.poisson,
     required this.elo,
     required this.homeGoalie,
@@ -67,7 +84,7 @@ class Prediction extends Equatable {
   final bool modelsDisagree;
   final double expectedHome;
   final double expectedAway;
-  final List<ScoreLine> topScores;
+  final Option<OutcomeScores> outcomeScores;
   final Probabilities poisson;
   final Probabilities elo;
   final Goalie homeGoalie;
@@ -91,7 +108,7 @@ class Prediction extends Equatable {
     modelsDisagree,
     expectedHome,
     expectedAway,
-    topScores,
+    outcomeScores,
     poisson,
     elo,
     homeGoalie,

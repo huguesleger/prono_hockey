@@ -45,7 +45,7 @@ HockeyMatch sampleMatch({
         modelsDisagree: prediction.modelsDisagree,
         expectedHome: prediction.expectedHome,
         expectedAway: prediction.expectedAway,
-        topScores: prediction.topScores,
+        outcomeScores: prediction.outcomeScores,
         poisson: prediction.poisson,
         elo: prediction.elo,
         homeGoalie: prediction.homeGoalie,

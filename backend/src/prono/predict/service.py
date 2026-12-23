@@ -8,7 +8,13 @@ from prono.config import MAGNUS
 from prono.decision.rules import decide
 from prono.models.elo import elo_pregame, fit_ordered_logit
 from prono.models.frame import build_frame, game_day
-from prono.models.poisson import fit_poisson, outcome_probabilities, predict_lambdas, score_matrix
+from prono.models.poisson import (
+    best_score_by_outcome,
+    fit_poisson,
+    outcome_probabilities,
+    predict_lambdas,
+    score_matrix,
+)
 from prono.publish.schema import (
     ExpectedGoals,
     Factors,
@@ -18,6 +24,7 @@ from prono.publish.schema import (
     Prediction,
     Probabilities,
     Score,
+    ScoresByOutcome,
 )
 from prono.storage.base import GoalieReport, HistoryStore, StoredPrediction
 
@@ -29,8 +36,12 @@ def _probabilities(p: np.ndarray) -> Probabilities:
     return Probabilities(p1=round(float(p[0]), 4), pn=round(float(p[1]), 4), p2=round(float(p[2]), 4))
 
 
-def _top_scores(lam_home: float, lam_away: float, rho: float, inflation: float) -> list[Score]:
-    matrix = score_matrix(lam_home, lam_away, rho, inflation)
+def _scores_by_outcome(matrix: np.ndarray) -> ScoresByOutcome:
+    home, draw, away = (Score(home=h, away=a, probability=round(p, 4)) for h, a, p in best_score_by_outcome(matrix))
+    return ScoresByOutcome(home=home, draw=draw, away=away)
+
+
+def _top_scores(matrix: np.ndarray) -> list[Score]:
     order = np.argsort(matrix, axis=None)[::-1][:TOP_SCORES]
     return [
         Score(home=int(h), away=int(a), probability=round(float(matrix[h, a]), 4))
@@ -114,7 +125,8 @@ def predict_upcoming(
         favorite = 0 if final[i, 0] >= final[i, 2] else 2
         disagree = abs(poisson[i, favorite] - elo[i, favorite]) > 0.10
         decision = decide(*final[i], models_disagree=disagree)
-        top = _top_scores(lam_home[i], lam_away[i], rho, inflation)
+        matrix = score_matrix(lam_home[i], lam_away[i], rho, inflation)
+        top = _top_scores(matrix)
         out.append(
             (
                 int(game.id),
@@ -129,6 +141,7 @@ def predict_upcoming(
                     expected_goals=ExpectedGoals(home=round(float(lam_home[i]), 2), away=round(float(lam_away[i]), 2)),
                     most_likely_score=top[0],
                     top_scores=top,
+                    scores_by_outcome=_scores_by_outcome(matrix),
                     opinions=Opinions(poisson=_probabilities(poisson[i]), elo=_probabilities(elo[i])),
                     goalies=Goalies(
                         home=_goalie(game.home_starter, names, (game.id, game.home_team_id) in confirmed),

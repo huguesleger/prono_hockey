@@ -1,16 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:prono_hockey/core/i18n/translations.g.dart';
-import 'package:prono_hockey/core/theme/app_colors.dart';
 import 'package:prono_hockey/core/theme/app_spacing.dart';
 import 'package:prono_hockey/core/theme/app_typo.dart';
+import 'package:prono_hockey/features/matches/domain/entity/hockey_match.dart';
+import 'package:prono_hockey/features/matches/domain/entity/outcome.dart';
 import 'package:prono_hockey/features/matches/domain/entity/prediction.dart';
 import 'package:prono_hockey/features/matches/presentation/detail/widgets/detail_section.dart';
+import 'package:prono_hockey/features/matches/presentation/detail/widgets/outcome_score_tile.dart';
 import 'package:prono_hockey/features/matches/presentation/model/formatters.dart';
 
 class ScoresSection extends StatelessWidget {
-  const ScoresSection({super.key, required this.prediction});
+  const ScoresSection({super.key, required this.match, required this.prediction});
 
+  final HockeyMatch match;
   final Prediction prediction;
+
+  static const _outcomes = [Home(), Draw(), Away()];
+
+  String _label(Outcome outcome) => switch (outcome) {
+    Home() => t.matches.detail.scoreWin(team: match.home.abbrev),
+    Draw() => t.matches.detail.scoreDraw,
+    Away() => t.matches.detail.scoreWin(team: match.away.abbrev),
+  };
 
   @override
   Widget build(BuildContext context) => DetailSection(
@@ -18,30 +29,29 @@ class ScoresSection extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          spacing: AppSpacing.s,
-          runSpacing: AppSpacing.s,
-          children: prediction.topScores.indexed
-              .map(
-                (entry) => DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: entry.$1 == 0 ? AppColors.ice.withValues(alpha: 0.16) : AppColors.surfaceHigh,
-                    borderRadius: AppRadius.chipBorder,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.s),
-                    child: Column(
-                      children: [
-                        Text('${entry.$2.home}-${entry.$2.away}', style: AppTypo.number),
-                        Text(Formatters.percent(entry.$2.probability), style: AppTypo.caption),
-                      ],
+        ...prediction.outcomeScores.match(
+          () => const <Widget>[],
+          (scores) => [
+            Row(
+              children: [
+                for (final (index, outcome) in _outcomes.indexed) ...[
+                  if (index > 0) const SizedBox(width: AppSpacing.s),
+                  Expanded(
+                    child: OutcomeScoreTile(
+                      label: _label(outcome),
+                      outcome: outcome,
+                      score: scores.of(outcome),
+                      picked: outcome == prediction.pick,
                     ),
                   ),
-                ),
-              )
-              .toList(),
+                ],
+              ],
+            ),
+            const SizedBox(height: AppSpacing.s),
+            Text(t.matches.detail.scoresHint, style: AppTypo.caption),
+            const SizedBox(height: AppSpacing.m),
+          ],
         ),
-        const SizedBox(height: AppSpacing.m),
         Row(
           children: [
             Expanded(child: Text(t.matches.detail.expectedGoals, style: AppTypo.body)),

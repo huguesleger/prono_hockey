@@ -48,7 +48,10 @@
   "noPrediction": "Pronostic pas encore calculé",
   "detail": {
     "probabilities": "Probabilités à 60 min",
-    "scores": "Scores les plus probables",
+    "scores": "Score le plus probable par issue",
+    "scoresHint": "Pourcentage : chance que le match finisse sur ce score exact à 60 min.",
+    "scoreWin": "Victoire ${team}",
+    "scoreDraw": "Nul",
     "expectedGoals": "Buts attendus",
     "goalies": "Gardiens",
     "goalieConfirmed": "Confirmé",

@@ -41,7 +41,13 @@ class MatchesBones {
         modelsDisagree: false,
         expectedHome: 3.1,
         expectedAway: 2.6,
-        topScores: const [],
+        outcomeScores: const Some(
+          OutcomeScores(
+            home: ScoreLine(home: 3, away: 2, probability: 0.05),
+            draw: ScoreLine(home: 2, away: 2, probability: 0.07),
+            away: ScoreLine(home: 2, away: 3, probability: 0.04),
+          ),
+        ),
         poisson: _probabilities,
         elo: _probabilities,
         homeGoalie: _goalie,

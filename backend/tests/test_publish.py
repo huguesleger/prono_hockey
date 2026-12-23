@@ -17,6 +17,7 @@ from prono.publish.schema import (
     Prediction,
     Probabilities,
     Score,
+    ScoresByOutcome,
     UpcomingFile,
 )
 from prono.storage.base import ReplayPrediction, StoredPrediction
@@ -40,6 +41,9 @@ def _prediction(pick: str = "1", double_chance: str | None = None, at: datetime 
         expected_goals=ExpectedGoals(home=3.2, away=2.5),
         most_likely_score=score,
         top_scores=[score],
+        scores_by_outcome=ScoresByOutcome(
+            home=score, draw=Score(home=2, away=2, probability=0.07), away=Score(home=2, away=3, probability=0.04)
+        ),
         opinions=Opinions(poisson=P, elo=P),
         goalies=Goalies(home=goalie, away=goalie),
         factors=Factors(
@@ -241,3 +245,9 @@ def test_a_game_without_prediction_is_not_judged() -> None:
     assert card.result.outcome == "1"
     assert card.result.pick_hit is None
     assert card.result.double_chance_hit is None
+
+
+def test_a_prediction_stored_before_scores_by_outcome_still_loads() -> None:
+    old = _prediction().model_dump(mode="json")
+    old.pop("scores_by_outcome")
+    assert Prediction.model_validate(old).scores_by_outcome is None

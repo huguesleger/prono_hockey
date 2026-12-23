@@ -8,6 +8,7 @@ import 'package:prono_hockey/features/matches/data/http_matches_repository.dart'
 import 'package:prono_hockey/features/matches/data/source/local_feed_cache.dart';
 import 'package:prono_hockey/features/matches/data/source/remote_feed_source.dart';
 import 'package:prono_hockey/features/matches/domain/entity/confidence.dart';
+import 'package:prono_hockey/features/matches/domain/entity/prediction.dart';
 import 'package:prono_hockey/features/matches/domain/entity/league.dart';
 import 'package:prono_hockey/features/matches/domain/entity/match_feed.dart';
 
@@ -48,6 +49,23 @@ void main() {
     expect(withScorers.scorers.length, greaterThanOrEqualTo(5));
     expect(withScorers.scorers.first.probability, greaterThan(withScorers.scorers.last.probability));
     expect(withScorers.scorers.first.scored.isNone(), isTrue);
+    final scores = feed.matches.firstWhere((m) => m.id == 2026020590).prediction.toNullable()!.outcomeScores;
+    expect(
+      scores,
+      const Some(
+        OutcomeScores(
+          home: ScoreLine(home: 3, away: 2, probability: 0.0544),
+          draw: ScoreLine(home: 2, away: 2, probability: 0.0731),
+          away: ScoreLine(home: 2, away: 3, probability: 0.0398),
+        ),
+      ),
+    );
+    expect(
+      feed.matches
+          .where((m) => m.id != 2026020590)
+          .every((m) => m.prediction.match(() => true, (p) => p.outcomeScores.isNone())),
+      isTrue,
+    );
     verify(() => cache.save('upcoming.json', body)).called(1);
   });
 

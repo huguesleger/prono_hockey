@@ -81,7 +81,10 @@ extension on PredictionDto {
     modelsDisagree: modelsDisagree,
     expectedHome: expectedHome,
     expectedAway: expectedAway,
-    topScores: topScores.map((s) => ScoreLine(home: s.home, away: s.away, probability: s.probability)).toList(),
+    outcomeScores: Option.fromNullable(scoresByOutcome).map(
+      (scores) =>
+          OutcomeScores(home: scores.home.toDomain(), draw: scores.draw.toDomain(), away: scores.away.toDomain()),
+    ),
     poisson: poisson.toDomain(),
     elo: elo.toDomain(),
     homeGoalie: Goalie(name: Option.fromNullable(homeGoalie.name), confirmed: homeGoalie.confirmed),
@@ -92,6 +95,10 @@ extension on PredictionDto {
     modelVersion: modelVersion,
     computedAt: computedAt,
   );
+}
+
+extension on ScoreDto {
+  ScoreLine toDomain() => ScoreLine(home: home, away: away, probability: probability);
 }
 
 extension on ResultDto {

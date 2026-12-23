@@ -8,6 +8,7 @@ from prono.models.elo import EloParams, elo_pregame, fit_ordered_logit
 from prono.models.frame import AWAY, DRAW, HOME, GoalieSettings, goalie_quality, outcome
 from prono.models.poisson import (
     PoissonParams,
+    best_score_by_outcome,
     fit_poisson,
     most_likely_score,
     outcome_probabilities,
@@ -69,6 +70,17 @@ def test_score_matrix_and_outcomes_are_probabilities() -> None:
     assert p[1, AWAY] > p[1, HOME]
     assert 0.15 < p[0, DRAW] < 0.3
     assert most_likely_score(3.1, 2.8, 0.0)[2] < 0.12
+
+
+def test_best_score_by_outcome_stays_inside_each_outcome() -> None:
+    matrix = score_matrix(3.24, 2.38, 0.1, 0.45)
+    (hh, ha, hp), (dh, da, dp), (ah, aa, ap) = best_score_by_outcome(matrix)
+    assert hh > ha and dh == da and ah < aa
+    assert matrix[np.tril_indices_from(matrix, -1)].max() == pytest.approx(hp)
+    assert np.diag(matrix).max() == pytest.approx(dp)
+    assert matrix[np.triu_indices_from(matrix, 1)].max() == pytest.approx(ap)
+    assert (dh, da) == (2, 2)
+    assert (hh, ha) == (3, 2)
 
 
 def test_predict_unknown_team_falls_back_to_average() -> None:
