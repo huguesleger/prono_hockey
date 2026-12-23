@@ -27,7 +27,7 @@ Application Flutter qui affiche chaque jour les pronostics 1 / N / 2 sur le temp
   - contrôle du score à 60 min : `uv run python -m prono.jobs.check_regulation` (écrit `docs/checks/regulation_score_50.md`) ;
   - réglage des paramètres : `uv run python -m prono.backtest.tune --league NHL|MAGNUS|DEL --version vN` (écrit `backend/params/<ligue>_vN.json`) ;
   - backtest et rapport : `uv run python -m prono.backtest.report --league NHL|MAGNUS|DEL --version vN` (écrit `docs/backtests/vN.md` ou `magnus_vN.md`, et enregistre les pronostics rejoués de la saison en cours dans `replay_predictions` pour l'écran Performance) ;
-  - buteurs (réglage + rapport) : `uv run python -m prono.backtest.scorers --version vN` (`--skip-tune` pour garder les paramètres ; écrit `backend/params/nhl_scorers_vN.json` et `docs/backtests/scorers_vN.md`) ;
+  - buteurs (réglage + rapport) : `uv run python -m prono.backtest.scorers --league NHL|MAGNUS|DEL --version vN` (`--skip-tune` pour garder les paramètres ; écrit `backend/params/<ligue>_scorers_vN.json` et `docs/backtests/scorers_vN.md` ou `<ligue>_scorers_vN.md`). Sans temps de glace ni xG (Magnus, DEL), le rythme est compté par match ;
   - job quotidien : `uv run python -m prono.jobs.daily` (`--skip-refresh` pour ne pas retélécharger les résultats), écrit `backend/data/public/upcoming.json` et `performance.json`.
 - App en local : servir les JSON avec `python3 -m http.server 8000 --bind 127.0.0.1` depuis `backend/data/public`, l'app lit `http://localhost:8000` par défaut (`DATA_BASE_URL` sinon).
 - iOS : cible minimale 15, simulateur sans `x86_64` (comme MemoryGift). Build simulateur : `fvm flutter build ios --simulator --debug`.

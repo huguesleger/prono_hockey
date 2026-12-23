@@ -19,6 +19,7 @@ class ScorerParams:
     scale: float = 1.0
     toi_games: int = 10
     include_overtime: bool = True
+    per_game: bool = False
 
 
 @dataclass(frozen=True)
@@ -37,26 +38,32 @@ def player_game_frame(
     games: pd.DataFrame,
     shots: pd.DataFrame,
     goals: pd.DataFrame,
-    xg_model: XgModel,
+    xg_model: XgModel | None,
+    per_game: bool = False,
 ) -> pd.DataFrame:
     played = games[games["home_goals_60"].notna()]
     info = played[["id", "season", "start_time_utc", "home_team_id"]].rename(columns={"id": "game_id"})
     frame = stats.merge(info, on="game_id")
     frame["is_home"] = (frame["team_id"] == frame["home_team_id"]).astype(int)
-    unblocked = shots[shots["kind"].isin(UNBLOCKED) & shots["empty_net"].eq(0) & shots["shooter_id"].notna()]
-    ixg = unblocked.assign(xg=xg_model.predict(unblocked)).groupby(["game_id", "shooter_id"])["xg"].sum().rename("ixg")
     scored = goals[goals["scorer_id"].notna()]
     empty_net = scored[scored["empty_net"] == 1].groupby(["game_id", "scorer_id"]).size().rename("en_goals")
     regulation = scored[scored["period_type"] == "REG"].groupby(["game_id", "scorer_id"]).size().rename("reg_goals")
     keys = pd.MultiIndex.from_frame(frame[["game_id", "player_id"]].astype({"player_id": float}))
-    frame["ixg"] = ixg.reindex(keys).fillna(0.0).to_numpy()
+    frame["ixg"] = _individual_xg(shots, xg_model).reindex(keys).fillna(0.0).to_numpy()
     frame["goals_nen"] = frame["goals"] - empty_net.reindex(keys).fillna(0).to_numpy()
     frame["goals_reg"] = regulation.reindex(keys).fillna(0).to_numpy()
     frame["group"] = _group(frame["position"])
-    frame["toi"] = frame["toi_seconds"] / 60.0
+    frame["toi"] = 1.0 if per_game else frame["toi_seconds"] / 60.0
     frame["day"] = game_day(frame["start_time_utc"])
     frame["is_upcoming"] = 0
     return frame.drop(columns=["home_team_id"]).sort_values(["day", "game_id", "player_id"]).reset_index(drop=True)
+
+
+def _individual_xg(shots: pd.DataFrame, xg_model: XgModel | None) -> pd.Series:
+    if xg_model is None:
+        return pd.Series(dtype=float, index=pd.MultiIndex.from_tuples([], names=["game_id", "shooter_id"]))
+    unblocked = shots[shots["kind"].isin(UNBLOCKED) & shots["empty_net"].eq(0) & shots["shooter_id"].notna()]
+    return unblocked.assign(xg=xg_model.predict(unblocked)).groupby(["game_id", "shooter_id"])["xg"].sum().rename("ixg")
 
 
 def team_goal_frame(games: pd.DataFrame) -> pd.DataFrame:

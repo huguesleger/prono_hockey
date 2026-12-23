@@ -110,3 +110,45 @@ def test_official_scorers_and_cards(tmp_path) -> None:
     assert cards[0].scored is True
     assert cards[1].scored is False
     assert all(c.scored is None for c in scorer_cards(official, {}, None))
+
+
+def test_per_game_frame_counts_goals_per_game_without_xg() -> None:
+    from prono.models.scorers import player_game_frame
+
+    games = pd.DataFrame(
+        {
+            "id": [1, 2],
+            "season": 20262027,
+            "start_time_utc": pd.to_datetime(["2026-10-01 18:30", "2026-10-03 18:30"], utc=True),
+            "home_team_id": 1,
+            "home_goals_60": [3.0, np.nan],
+        }
+    )
+    stats = pd.DataFrame(
+        {
+            "game_id": [1, 2],
+            "player_id": 7,
+            "team_id": 1,
+            "position": "A",
+            "goals": [2, 0],
+            "toi_seconds": 0,
+            "name": "X",
+        }
+    )
+    goals = pd.DataFrame(
+        {"game_id": [1, 1], "scorer_id": [7.0, 7.0], "empty_net": [0, 1], "period_type": ["REG", "OT"]}
+    )
+    frame = player_game_frame(stats, games, pd.DataFrame(), goals, None, per_game=True)
+    assert frame["game_id"].tolist() == [1]
+    row = frame.iloc[0]
+    assert (row["toi"], row["ixg"], row["goals_nen"], row["goals_reg"], row["group"]) == (1.0, 0.0, 1, 1, "F")
+
+
+def test_per_game_rate_ignores_the_game_being_predicted() -> None:
+    params = ScorerParams(half_life_days=1e9, goal_weight=1.0, prior_minutes=10.0, per_game=True)
+    priors = ScorerPriors(rate={"F": 0.2, "D": 0.08}, toi={"F": 1.0, "D": 1.0}, team_goals=2.9)
+    quiet = scorer_features(_frame([0, 0, 0, 0], toi=1.0), _teams(4), priors, params)
+    brace = scorer_features(_frame([1, 1, 1, 2], toi=1.0), _teams(4), priors, params)
+    assert quiet["toi_pred"].iloc[-1] == 1.0
+    assert np.isclose(brace["rate"].iloc[-1], (3 + 10 * 0.2) / (3 + 10))
+    assert brace["rate"].iloc[-1] > quiet["rate"].iloc[-1]

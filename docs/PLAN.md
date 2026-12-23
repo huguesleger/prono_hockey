@@ -95,6 +95,8 @@ Passage : le modèle Magnus bat le naïf en log loss ✅ (validation 0,9603 cont
 - [x] DEL dans le job quotidien et dans le JSON publié (7 matchs prédits le 23/12)
 - [x] DEL dans l'app : filtre, réglages (suivie par défaut), écran Performance, badge « données limitées »
 
+- [x] Buteurs Magnus et DEL (`docs/backtests/magnus_scorers_v1.md`, `del_scorers_v1.md`) : rythme de buts par match faute de temps de glace et de xG. Validation 2025-26, log loss 0,388 contre 0,407 (Magnus) et 0,390 contre 0,410 (DEL) pour le naïf ; sélection ≥ 40 % réussie à 40,9 % (Magnus) et 38,0 % (DEL, un peu trop optimiste en haut de l'échelle, à surveiller)
+
 ## Phase 5 — Améliorations et mode valeur
 
 - [ ] Cotes bookmakers (API de cotes) et comparaison de nos probas aux cotes de clôture

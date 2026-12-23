@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from prono.backtest.scorers import load_scorer_params
+from prono.backtest.scorers import has_scorer_params, load_scorer_params
 from prono.backtest.walk_forward import LEAGUES, LeagueConfig
 from prono.config import DATA_DIR, DEL, HISTORY_DB, MAGNUS, NHL, RAW_CACHE_DIR
 from prono.ingest.del_client import DelClient
@@ -105,9 +105,9 @@ def save_fresh_scorers(
         store,
         league.code,
         set(league.train_seasons),
-        load_scorer_params(MODEL_VERSION),
+        load_scorer_params(MODEL_VERSION, league.code),
         sides,
-        f"nhl-scorers-{MODEL_VERSION}",
+        f"{league.code.lower()}-scorers-{MODEL_VERSION}",
         computed_at,
         store.latest_lineups(league.code, computed_at.isoformat()),
     )
@@ -133,7 +133,7 @@ def league_cards(
     games = store.games_frame(league.code).set_index("id", drop=False)
     store.save_predictions(league.code, [stored(gid, games.at[gid, "start_time_utc"], p) for gid, p in fresh])
     fresh_by_id = dict(fresh)
-    if league.code == NHL:
+    if has_scorer_params(MODEL_VERSION, league.code):
         save_fresh_scorers(store, league, games, fresh, now)
     teams = store.teams(league.code)
     start, end = display_window(now)

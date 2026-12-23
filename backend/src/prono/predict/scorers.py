@@ -75,8 +75,10 @@ def predict_scorers(
     games = store.games_frame(league)
     shots = store.shots_frame(league)
     train_ids = games.loc[games["season"].isin(train_seasons), "id"]
-    xg = XgModel().fit(shots[shots["game_id"].isin(train_ids)])
-    played = player_game_frame(store.player_games_frame(league), games, shots, store.goals_frame(league), xg)
+    xg = None if params.per_game else XgModel().fit(shots[shots["game_id"].isin(train_ids)])
+    played = player_game_frame(
+        store.player_games_frame(league), games, shots, store.goals_frame(league), xg, params.per_game
+    )
     upcoming = _upcoming_rows(played, sides, lineups or {})
     if upcoming.empty:
         return []
