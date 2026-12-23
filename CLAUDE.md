@@ -31,6 +31,7 @@ Application Flutter qui affiche chaque jour les pronostics 1 / N / 2 sur le temp
 - App en local : servir les JSON avec `python3 -m http.server 8000 --bind 127.0.0.1` depuis `backend/data/public`, l'app lit `http://localhost:8000` par défaut (`DATA_BASE_URL` sinon).
 - iOS : cible minimale 15, simulateur sans `x86_64` (comme MemoryGift). Build simulateur : `fvm flutter build ios --simulator --debug`.
 - Données du job dans `backend/data/` (jamais commité) : `history.sqlite` et le cache brut des réponses NHL (`raw/`, gzip), qui évite de retélécharger les matchs terminés.
+- Entre deux passages du workflow, la base est gardée chiffrée (AES-256, `openssl enc -pbkdf2`) dans la release `store` du dépôt public `huguesleger/prono_hockey` (`history.sqlite.gz.enc`). La clé `STORE_KEY` est dans `backend/.env` et dans les secrets GitHub ; jamais de base en clair dans une release.
 - Secrets (jeton de publication) : uniquement dans `backend/.env` (jamais commité) et dans les secrets GitHub Actions. L'app ne connaît que l'URL de base des JSON, passée par `--dart-define=DATA_BASE_URL=…` ; elle ne contient aucune clé.
 
 ## Architecture app
@@ -118,10 +119,6 @@ someRepo
 - Pas de xG en Magnus (pas de coordonnées de tirs) : forces sur les buts seuls, gardien jugé sur les arrêts au-dessus de la moyenne de la ligue.
 - Ne pas utiliser l'API EliteProspects, ni ESPN (leurs conditions interdisent respectivement l'usage pour les paris et la lecture par script).
 - Gardiens annoncés, alignements et blessés NHL : Daily Faceoff, lecteur isolé dans `ingest/dfo_client.py` et `ingest/dfo_parse.py`, une page par seconde. S'il casse, le job continue avec le gardien prévu par la rotation. Une annonce n'est utilisée que si elle a été lue avant le calcul de la prédiction.
-
-## Git
-
-- Ne jamais commit, ni proposer de commit : l'utilisateur commit lui-même (GitKraken).
 
 ## Charte
 

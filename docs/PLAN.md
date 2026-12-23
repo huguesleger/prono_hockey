@@ -48,8 +48,8 @@ Passage : log loss meilleure que le naïf ✅ (validation 1,0686 contre 1,0859) 
 
 - [x] Dépôt GitHub créé : `huguesleger/prono_hockey`, public (GitHub Pages gratuit, aucun secret dans le code). JSON publiés sur GitHub Pages (source « GitHub Actions » activée) : https://huguesleger.github.io/prono_hockey/
 - [x] `jobs/daily.py` : nouveaux résultats NHL et Magnus, pronostics des 3 prochains jours, publication des JSON. Testé en vrai le 22/12 (11 matchs NHL prédits, en 18 s)
-- [ ] `.github/workflows/daily.yml` écrit (09:00, 18:00 et 23:30 Paris, heure d'été comprise, publication sur GitHub Pages) : à lancer une première fois quand le dépôt existe
-- [ ] Persistance de la base SQLite entre deux passages : écrite dans le workflow (base gzip en pièce jointe d'une release `store`), à vérifier au premier passage
+- [x] `.github/workflows/daily.yml` (09:00, 18:00 et 23:30 Paris, heure d'été comprise, publication sur GitHub Pages) : premier passage réussi le 23/12 (11 matchs NHL, 22 gardiens annoncés, JSON en ligne)
+- [x] Persistance de la base SQLite entre deux passages : base gzip dans la release `store`, amorcée avec la base locale (le chargement complet dépasse la limite de 90 min du workflow), relue puis réécrite par le passage du 23/12
 - [x] Gardiens annoncés, alignements prévus et blessés NHL : lus sur Daily Faceoff (`ingest/dfo_*`), tables `goalie_reports` et `lineup_reports` jamais écrasées. Gardien « Confirmed » ou « Likely » utilisé par le modèle (affiché « confirmé » seulement si Confirmed) ; sinon, ou si le site est indisponible, gardien prévu par la rotation
 - [x] Table `predictions` (migration 002) : une ligne par passage, jamais écrasée ; la prédiction officielle est la dernière calculée avant le coup d'envoi (testé). Les buteurs auront leur table en phase 3
 - [x] Publication de `upcoming.json` (aujourd'hui et demain, heure de Paris) et `performance.json` (7 jours, 30 jours, saison, par confiance, historique 30 jours) avec `schema_version` 1, contrat testé côté Python et côté Dart sur un vrai fichier publié

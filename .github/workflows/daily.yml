@@ -42,10 +42,16 @@ jobs:
       - name: Récupérer la base
         env:
           GH_TOKEN: ${{ github.token }}
+          STORE_KEY: ${{ secrets.STORE_KEY }}
         run: |
+          test -n "$STORE_KEY"
           mkdir -p data
-          gh release download "$STORE_TAG" --pattern history.sqlite.gz --dir data --clobber || echo "pas encore de base"
-          if [ -f data/history.sqlite.gz ]; then gunzip -f data/history.sqlite.gz; fi
+          gh release download "$STORE_TAG" --pattern history.sqlite.gz.enc --dir data --clobber || echo "pas encore de base"
+          if [ -f data/history.sqlite.gz.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:STORE_KEY -in data/history.sqlite.gz.enc -out data/history.sqlite.gz
+            gunzip -f data/history.sqlite.gz
+            rm data/history.sqlite.gz.enc
+          fi
 
       - name: Premier chargement de l'historique
         if: hashFiles('backend/data/history.sqlite') == ''
@@ -61,11 +67,14 @@ jobs:
       - name: Sauvegarder la base
         env:
           GH_TOKEN: ${{ github.token }}
+          STORE_KEY: ${{ secrets.STORE_KEY }}
         run: |
           sqlite3 data/history.sqlite "PRAGMA wal_checkpoint(TRUNCATE);"
           gzip -kf data/history.sqlite
-          gh release view "$STORE_TAG" >/dev/null 2>&1 || gh release create "$STORE_TAG" --title "Base du job" --notes "Base SQLite du job, mise à jour à chaque passage."
-          gh release upload "$STORE_TAG" data/history.sqlite.gz --clobber
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:STORE_KEY -in data/history.sqlite.gz -out data/history.sqlite.gz.enc
+          rm data/history.sqlite.gz
+          gh release view "$STORE_TAG" >/dev/null 2>&1 || gh release create "$STORE_TAG" --title "Base du job" --notes "Base SQLite du job, chiffrée, mise à jour à chaque passage."
+          gh release upload "$STORE_TAG" data/history.sqlite.gz.enc --clobber
 
       - uses: actions/configure-pages@v5
 
