@@ -5,6 +5,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:prono_hockey/core/i18n/translations.g.dart';
 import 'package:prono_hockey/features/matches/domain/entity/confidence.dart';
 import 'package:prono_hockey/features/matches/domain/entity/match_feed.dart';
+import 'package:prono_hockey/features/matches/domain/entity/match_status.dart';
 import 'package:prono_hockey/features/matches/domain/entity/scorer.dart';
 import 'package:prono_hockey/features/matches/domain/repository/matches_repository.dart';
 import 'package:prono_hockey/features/matches/presentation/cubit/matches_cubit.dart';
@@ -36,12 +37,29 @@ void main() {
   ];
 
   test('la sélection garde la confiance haute et les buteurs à 40 % et plus', () {
-    final selection = DailySelection.of(MatchDays.build(matches, const AllLeagues(), now));
+    final selection = DailySelection.of(MatchDays.build(matches, const AllLeagues(), now), now);
 
     expect(selection.today.picks.map((m) => m.id), [1]);
     expect(selection.today.scorers.map((s) => s.scorer.name), ['Cutter Gauthier', 'Jake Guentzel']);
     expect(selection.tomorrow.picks, isEmpty);
     expect(selection.tomorrow.scorers, isEmpty);
+  });
+
+  test('la sélection écarte les matchs commencés ou terminés', () {
+    final later = DateTime.utc(2026, 12, 21, 19, 30);
+    final selection = DailySelection.of(MatchDays.build(matches, const AllLeagues(), later), later);
+
+    expect(selection.today.picks, isEmpty);
+    expect(selection.today.scorers.map((s) => s.scorer.name), ['Cutter Gauthier']);
+  });
+
+  test('un match marqué terminé n\'est plus proposé', () {
+    final finished = [
+      sampleMatch(id: 4, start: DateTime.utc(2026, 12, 21, 19), confidence: const High(), status: const Finished()),
+    ];
+    final selection = DailySelection.of(MatchDays.build(finished, const AllLeagues(), now), now);
+
+    expect(selection.today.picks, isEmpty);
   });
 
   testWidgets('l\'écran Sélection ouvre le détail du match', (tester) async {

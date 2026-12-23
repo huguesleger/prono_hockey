@@ -3,7 +3,7 @@
   "subtitle": "Confiance haute et buteurs à 40 % et plus",
   "picks": "Paris confiance haute",
   "scorers": "Buteurs à 40 % et plus",
-  "noPick": "Aucun pari en confiance haute.",
-  "noScorer": "Aucun buteur au-dessus de 40 %.",
+  "noPick": "Aucun match à venir en confiance haute.",
+  "noScorer": "Aucun buteur à venir au-dessus de 40 %.",
   "vs": "${away} chez ${home}"
 }

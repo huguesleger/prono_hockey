@@ -17,7 +17,7 @@ class MatchesBones {
   static MatchFeed feed(DateTime now) => MatchFeed(
     generatedAt: now,
     fromCache: false,
-    matches: List.generate(4, (i) => _match(i, now.add(Duration(hours: i)))),
+    matches: List.generate(4, (i) => _match(i, now.add(Duration(hours: i + 1)))),
   );
 
   static HockeyMatch _match(int i, DateTime start) => HockeyMatch(

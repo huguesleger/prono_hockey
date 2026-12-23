@@ -232,11 +232,11 @@ class Translations$selection$fr {
 	/// fr: 'Buteurs à 40 % et plus'
 	String get scorers => 'Buteurs à 40 % et plus';
 
-	/// fr: 'Aucun pari en confiance haute.'
-	String get noPick => 'Aucun pari en confiance haute.';
+	/// fr: 'Aucun match à venir en confiance haute.'
+	String get noPick => 'Aucun match à venir en confiance haute.';
 
-	/// fr: 'Aucun buteur au-dessus de 40 %.'
-	String get noScorer => 'Aucun buteur au-dessus de 40 %.';
+	/// fr: 'Aucun buteur à venir au-dessus de 40 %.'
+	String get noScorer => 'Aucun buteur à venir au-dessus de 40 %.';
 
 	/// fr: '${away} chez ${home}'
 	String vs({required Object away, required Object home}) => '${away} chez ${home}';
@@ -1010,8 +1010,8 @@ extension on Translations {
 			'selection.subtitle' => 'Confiance haute et buteurs à 40 % et plus',
 			'selection.picks' => 'Paris confiance haute',
 			'selection.scorers' => 'Buteurs à 40 % et plus',
-			'selection.noPick' => 'Aucun pari en confiance haute.',
-			'selection.noScorer' => 'Aucun buteur au-dessus de 40 %.',
+			'selection.noPick' => 'Aucun match à venir en confiance haute.',
+			'selection.noScorer' => 'Aucun buteur à venir au-dessus de 40 %.',
 			'selection.vs' => ({required Object away, required Object home}) => '${away} chez ${home}',
 			'settings.title' => 'Réglages',
 			'settings.subtitle' => 'Enregistrés sur ce téléphone',

@@ -22,14 +22,15 @@ class SelectionScreen extends StatelessWidget {
         child: BlocBuilder<MatchesCubit, MatchesState>(
           builder: (context, state) => switch (state) {
             MatchesFailed(:final failure) => ErrorView(failure: failure, onRetry: cubit.load),
-            MatchesLoading(:final days) => SelectionBody(
-              selection: DailySelection.of(days),
+            MatchesLoading(:final days, :final now) => SelectionBody(
+              selection: DailySelection.of(days, now),
               loading: true,
               onRefresh: cubit.refresh,
             ),
             MatchesLoaded(:final feed, :final now) => SelectionBody(
               selection: DailySelection.of(
                 MatchDays.build(feed.matches.where(settings.shows).toList(), const AllLeagues(), now),
+                now,
               ),
               loading: false,
               onRefresh: cubit.refresh,
